@@ -1,7 +1,7 @@
 ---
 title: "Homework_5"
 author: Jackson Ballard
-output: word_document
+output: pdf_document
 date: Due date: 11/30/2026
 ---
 
