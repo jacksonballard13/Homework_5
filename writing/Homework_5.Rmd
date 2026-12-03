@@ -27,3 +27,35 @@ Next, I am going to create a dataframe with just observations for Baltimore.
 baltimore <- homicides %>%
   filter(city == "Baltimore")
 ```
+
+Next, I am going to convert the reported date column into a date-time class.
+
+``` {r lubridate}
+baltimore <- baltimore %>%
+  mutate(reported_date = ymd(reported_date))
+```
+
+Now, I am going to create a month column and a year column.
+
+``` {r sep}
+baltimore <- baltimore %>%
+  mutate(year = year(reported_date),
+         month = month(reported_date))
+```
+
+Now that we have a lot of variables, I am going to clean it up a little bit and select only the ones that I need for the graph.
+
+``` {r cleanup}
+baltimore <- baltimore %>%
+  select(city, year, month)
+```
+
+Next, I am going to group by month and count up the number of homicides for each month.
+
+``` {r group}
+baltimore %>%
+  group_by(month) %>%
+  count() %>%
+  ungroup() %>%
+  rename(monthly_homicides = n) 
+```
