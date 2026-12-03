@@ -10,3 +10,20 @@ Add piece of code to list files in `data` subdirectory.
 ``` {r ls}
 list.files("/Users/jacksonballard/Documents/R Programming for Research/Homework_5/data")
 ```
+
+I am choosing Choice 2 to recreate for this homework. 
+Instructions:
+Recreate the graph to show monthly homicides in baltimore, with a reference date added for the date of the arrest of Freddie Gray. Color is used to show colder months versus warmer months. There is also a smooth line to show seasonal and long-term trends in the data. 
+
+First, I'm going to start by reading in the data.
+
+``` {r read_data, echo = FALSE}
+library(tidyverse)
+homicides <- read_csv("/Users/jacksonballard/Documents/R Programming for Research/Homework_5/data/homicide-data.csv")
+```
+Next, I am going to create a dataframe with just observations for Baltimore.
+
+``` {r baltimore}
+baltimore <- homicides %>%
+  filter(city == "Baltimore")
+```
