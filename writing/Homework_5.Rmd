@@ -74,4 +74,14 @@ counts %>%
   ggplot(aes(x = year_month, y = n)) +
   geom_col()
 ```
+The plot looks correct, but now we need to add the other elements. Freddie Gray was arrested on April 12th, 2015. I'm going to add a red reference line to this plot to show when that date was on the plot.
+
+``` {r ref_line}
+counts %>%
+  ggplot(aes(x = year_month, y = n)) +
+  geom_col() +
+  geom_vline(xintercept = as.Date("2015-04-01"), linetype = 2, color = "red", linewidth = 2)
+```
+
+
 
