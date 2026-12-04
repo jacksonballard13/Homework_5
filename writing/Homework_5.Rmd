@@ -1,8 +1,8 @@
 ---
 title: "Homework_5"
 author: Jackson Ballard
-output: pdf_document
-date: Due date: 12/04/2026
+output: word_document
+date: "Due date: 12/04/2026"
 ---
 
 Add piece of code to list files in `data` subdirectory.
@@ -17,7 +17,7 @@ Recreate the graph to show monthly homicides in baltimore, with a reference date
 
 First, I'm going to start by reading in the data.
 
-``` {r read_data, echo = FALSE}
+``` {r read_data, echo = FALSE, message = FALSE}
 library(tidyverse)
 homicides <- read_csv("/Users/jacksonballard/Documents/R Programming for Research/Homework_5/data/homicide-data.csv")
 ```
@@ -74,6 +74,7 @@ counts %>%
   ggplot(aes(x = year_month, y = n)) +
   geom_col()
 ```
+
 The plot looks correct, but now we need to add the other elements. Freddie Gray was arrested on April 12th, 2015. I'm going to add a red reference line to this plot to show when that date was on the plot.
 
 ``` {r ref_line}
@@ -101,23 +102,26 @@ counts %>%
 
 Next, I am going to make a new variable for season, summer and winter, to visually display the months by summer or winter. Then, I am going to add this element to the graph. I am also going to change the colors to light blue and grey like the reference. Lastly, I am going to add the `geom_smooth` to the plot. 
 
-``` {r season, warning = FALSE}
+``` {r season}
 counts <- counts %>%
   mutate(month = month(year_month)) %>%
   mutate(season = ifelse(month %in% c(11, 12, 1, 2, 3, 4), "Winter", "Summer"))
+```
 
+``` {r final_plot, warning = FALSE, message = FALSE, fig.width = 7}
 counts %>%
   ggplot(aes(x = year_month, y = n, fill = season)) +
   geom_col() +
   geom_vline(xintercept = as.Date("2015-04-01"), linetype = 2, color = "red", linewidth = 2) +
-  geom_text(data = freddie, aes(x = year_month, y = n), label = str_wrap("Arrest of Freddie Gray", width = 12), hjust = 1.2, vjust = -3.5, color = "white", inherit.aes = FALSE) +
+  geom_text(data = freddie, aes(x = year_month, y = n), label = str_wrap("Arrest of Freddie Gray", width = 12), hjust = 1.2, vjust = -2.5, color = "white", inherit.aes = FALSE) +
   theme_dark() +
   labs(x = "Date", y = "Monthly homicides") +
   ggtitle(label = "Homicides in Baltimore, MD") +
   scale_fill_manual(values = c(
                       "Winter" = "lightblue",
                     "Summer" = "lightgrey")) +
-  theme(legend.position = "none") +
+  theme(legend.position = "bottom",
+        legend.title = element_blank()) +
   geom_smooth(aes(group = 1), color = "blue", span = 0.1)
 ```
 
