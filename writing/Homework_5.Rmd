@@ -83,5 +83,18 @@ counts %>%
   geom_vline(xintercept = as.Date("2015-04-01"), linetype = 2, color = "red", linewidth = 2)
 ```
 
+Now, let's add some text to accompany the reference line, showing that the line represents the arrest of Freddie Gray. I am going to create a dataset with just the arrest of Freddie Gray so that I can use it for the data for the `geom_text`. 
+
+``` {r freddie}
+freddie <- counts %>%
+  filter(year_month == "2015-04-01")
+
+counts %>%
+  ggplot(aes(x = year_month, y = n)) +
+  geom_col() +
+  geom_vline(xintercept = as.Date("2015-04-01"), linetype = 2, color = "red", linewidth = 2) +
+  geom_text(data = freddie, label = str_wrap("Arrest of Freddie Gray", width = 12), hjust = 1.2, vjust = -3.5, color = "white")
+```
+
 
 
