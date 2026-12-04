@@ -59,18 +59,19 @@ baltimore <- baltimore %>%
   select(reported_date, city, year_month)
 ```
 
-Next, I am going to count the number of observations for each year_month to get my total. I am going to assign this to an object called `counts`. 
+Next, I am going to count the number of observations for each year_month to get my total. I am going to assign this to an object called `counts`. I'm also going to make sure it is a date class. 
 
 ``` {r group}
 counts <- baltimore %>%
-  count(year_month)
+  count(year_month) %>%
+  mutate(year_month = ym(year_month))
 ```
 
 Now, I am going to test out a plot to see if it is looking correct so far.
 
 ``` {r test_ggplot}
-baltimore %>%
-  ggplot(aes(x = reported_date, y = 
+counts %>%
+  ggplot(aes(x = year_month, y = n)) +
   geom_col()
 ```
 
