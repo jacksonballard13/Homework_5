@@ -99,9 +99,9 @@ counts %>%
   ggtitle(label = "Homicides in Baltimore, MD")
 ```
 
-Next, I am going to make a new variable for season, summer and winter, to visually display the months by summer or winter. Then, I am going to add this element to the graph. I am also going to change the colors to light blue and grey like the reference.
+Next, I am going to make a new variable for season, summer and winter, to visually display the months by summer or winter. Then, I am going to add this element to the graph. I am also going to change the colors to light blue and grey like the reference. Lastly, I am going to add the `geom_smooth` to the plot. 
 
-``` {r season}
+``` {r season, warning = FALSE}
 counts <- counts %>%
   mutate(month = month(year_month)) %>%
   mutate(season = ifelse(month %in% c(11, 12, 1, 2, 3, 4), "Winter", "Summer"))
@@ -117,5 +117,8 @@ counts %>%
   scale_fill_manual(values = c(
                       "Winter" = "lightblue",
                     "Summer" = "lightgrey")) +
-  theme(legend.position = "none")
+  theme(legend.position = "none") +
+  geom_smooth(aes(group = 1), color = "blue", span = 0.1)
 ```
+
+Now the plot looks like the reference. 
