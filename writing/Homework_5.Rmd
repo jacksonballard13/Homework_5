@@ -83,7 +83,7 @@ counts %>%
   geom_vline(xintercept = as.Date("2015-04-01"), linetype = 2, color = "red", linewidth = 2)
 ```
 
-Now, let's add some text to accompany the reference line, showing that the line represents the arrest of Freddie Gray. I am going to create a dataset with just the arrest of Freddie Gray so that I can use it for the data for the `geom_text`. 
+Now, let's add some text to accompany the reference line, showing that the line represents the arrest of Freddie Gray. I am going to create a dataset with just the arrest of Freddie Gray so that I can use it for the data for the `geom_text`. I am also going to change the theme of the plot to match the reference and clean up the axes labels.  
 
 ``` {r freddie}
 freddie <- counts %>%
@@ -93,8 +93,29 @@ counts %>%
   ggplot(aes(x = year_month, y = n)) +
   geom_col() +
   geom_vline(xintercept = as.Date("2015-04-01"), linetype = 2, color = "red", linewidth = 2) +
-  geom_text(data = freddie, label = str_wrap("Arrest of Freddie Gray", width = 12), hjust = 1.2, vjust = -3.5, color = "white")
+  geom_text(data = freddie, label = str_wrap("Arrest of Freddie Gray", width = 12), hjust = 1.2, vjust = -3.5, color = "white") +
+  theme_dark() +
+  labs(x = "Date", y = "Monthly homicides") +
+  ggtitle(label = "Homicides in Baltimore, MD")
 ```
 
+Next, I am going to make a new variable for season, summer and winter, to visually display the months by summer or winter. Then, I am going to add this element to the graph. I am also going to change the colors to light blue and grey like the reference.
 
+``` {r season}
+counts <- counts %>%
+  mutate(month = month(year_month)) %>%
+  mutate(season = ifelse(month %in% c(11, 12, 1, 2, 3, 4), "Winter", "Summer"))
 
+counts %>%
+  ggplot(aes(x = year_month, y = n, fill = season)) +
+  geom_col() +
+  geom_vline(xintercept = as.Date("2015-04-01"), linetype = 2, color = "red", linewidth = 2) +
+  geom_text(data = freddie, aes(x = year_month, y = n), label = str_wrap("Arrest of Freddie Gray", width = 12), hjust = 1.2, vjust = -3.5, color = "white", inherit.aes = FALSE) +
+  theme_dark() +
+  labs(x = "Date", y = "Monthly homicides") +
+  ggtitle(label = "Homicides in Baltimore, MD") +
+  scale_fill_manual(values = c(
+                      "Winter" = "lightblue",
+                    "Summer" = "lightgrey")) +
+  theme(legend.position = "none")
+```
